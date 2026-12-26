@@ -20,7 +20,7 @@ func newOpenAIRankingProvider(token string) *openAIRankingProvider {
 
 func (p *openAIRankingProvider) Rank(statsText string) (string, error) {
 	resp, err := p.client.Chat.Completions.New(context.Background(), openai.ChatCompletionNewParams{
-		Model: "gpt-5",
+		Model: "gpt-6.2-sol",
 		Messages: []openai.ChatCompletionMessageParamUnion{
 			openai.SystemMessage(aiSystemPrompt),
 			openai.UserMessage(statsText),
